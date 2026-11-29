@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daptin Finder 🐾</title>
+<meta name="description" content="Helping bring Daptin C's home.">
+<meta property="og:title" content="Daptin Finder">
+<meta property="og:description" content="Have you seen this spotted girl? She left Memphis Animal Services for a rescue and we want to adopt her.">
+<meta property="og:image" content="img/mas-06-lying.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fff8ee; --card:#ffffff; --ink:#2e2a33; --soft:#6f6878;
+  --coral:#ff7a6b; --coral-d:#e85d4d; --pink:#f7a8c4; --pink-l:#ffe4ee;
+  --sage:#8db596; --sage-l:#e6f2e8; --merle:#6b6f7a; --sun:#ffd36e; --sun-l:#fff3cf;
+  --r:22px; --shadow:0 10px 30px rgba(70,40,30,.10), 0 2px 6px rgba(70,40,30,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; font-family:Nunito,system-ui,sans-serif; color:var(--ink); background:var(--cream);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23f3d9c4' opacity='.55'%3E%3Cg transform='translate(22 26) rotate(-18)'%3E%3Cellipse cx='0' cy='8' rx='7' ry='6'/%3E%3Ccircle cx='-7' cy='-2' r='3'/%3E%3Ccircle cx='-2' cy='-6' r='3'/%3E%3Ccircle cx='4' cy='-6' r='3'/%3E%3Ccircle cx='8' cy='-1' r='3'/%3E%3C/g%3E%3Cg transform='translate(84 82) rotate(22)'%3E%3Cellipse cx='0' cy='8' rx='7' ry='6'/%3E%3Ccircle cx='-7' cy='-2' r='3'/%3E%3Ccircle cx='-2' cy='-6' r='3'/%3E%3Ccircle cx='4' cy='-6' r='3'/%3E%3Ccircle cx='8' cy='-1' r='3'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  line-height:1.5;
+}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif; margin:0; letter-spacing:.2px}
+a{color:var(--coral-d)}
+.wrap{max-width:1120px; margin:0 auto; padding:0 18px}
+section{margin:38px 0}
+.card{background:var(--card); border-radius:var(--r); box-shadow:var(--shadow)}
+.pill{display:inline-flex; align-items:center; gap:8px; padding:7px 14px; border-radius:999px; font-weight:800; font-size:14px}
+.btn{display:inline-flex; align-items:center; gap:6px; border:0; cursor:pointer; border-radius:999px; padding:10px 16px;
+  font:700 14px Nunito,sans-serif; text-decoration:none; transition:transform .15s, box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.coral{background:var(--coral); color:#fff; box-shadow:0 6px 16px rgba(255,122,107,.35)}
+.btn.ghost{background:var(--pink-l); color:var(--coral-d)}
+.btn.sage{background:var(--sage-l); color:#3f6b49}
+.btn.small{padding:6px 11px; font-size:12.5px}
+
+/* HERO */
+.hero{padding:34px 0 10px; display:grid; grid-template-columns:1.05fr .95fr; gap:34px; align-items:center}
+.brand{display:flex; align-items:center; gap:10px; font-family:Fredoka,Nunito,sans-serif; font-weight:700; color:var(--coral-d); font-size:18px}
+.hero h1{font-size:clamp(42px,7vw,76px); line-height:1; margin:14px 0 10px}
+.hero h1 span{color:var(--coral)}
+.hero p.lead{font-size:19px; color:var(--soft); margin:0 0 18px; max-width:520px}
+.status{background:var(--sage-l); color:#3f6b49}
+.status .dot{width:10px; height:10px; border-radius:50%; background:#55a265; box-shadow:0 0 0 0 rgba(85,162,101,.6); animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(85,162,101,0)}100%{box-shadow:0 0 0 0 rgba(85,162,101,0)}}
+.meta-row{display:flex; flex-wrap:wrap; gap:10px; margin:16px 0 22px}
+.meta-row .pill{background:#fff; box-shadow:var(--shadow); color:var(--soft); font-weight:700}
+.polaroids{position:relative; height:440px}
+.pol{position:absolute; background:#fff; padding:12px 12px 44px; border-radius:6px; box-shadow:0 14px 34px rgba(60,30,20,.18); width:64%;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.pol img{width:100%; aspect-ratio:1; object-fit:cover; display:block; border-radius:3px}
+.pol .cap{position:absolute; bottom:10px; left:0; right:0; text-align:center; font-family:Fredoka,Nunito,sans-serif; color:var(--soft); font-size:16px}
+.pol:nth-child(1){left:0; top:40px; transform:rotate(-8deg)}
+.pol:nth-child(2){right:0; top:0; transform:rotate(6deg)}
+.pol:nth-child(3){left:18%; top:120px; transform:rotate(-1deg); z-index:2}
+.pol:hover{transform:rotate(0) scale(1.04); z-index:5}
+.tape{position:absolute; top:-12px; left:50%; width:90px; height:24px; margin-left:-45px; background:rgba(247,168,196,.75); transform:rotate(-3deg); border-radius:3px}
+
+/* QUOTE */
+.quote{padding:30px 34px; display:flex; gap:22px; align-items:center; background:linear-gradient(135deg,#fff 0%,var(--pink-l) 100%); position:relative; overflow:hidden}
+.quote .big{font-size:58px; line-height:1}
+.quote blockquote{margin:0; font-family:Fredoka,Nunito,sans-serif; font-weight:600; font-size:clamp(20px,3vw,28px); transition:opacity .35s}
+.quote small{display:block; color:var(--soft); margin-top:6px; font-weight:700}
+.quote .btn{margin-left:auto; flex-shrink:0}
+
+/* STATS */
+.stats{display:grid; grid-template-columns:repeat(4,1fr); gap:16px}
+.stat{padding:20px; text-align:center}
+.stat .n{font-family:Fredoka,Nunito,sans-serif; font-weight:700; font-size:40px; color:var(--coral)}
+.stat .l{color:var(--soft); font-weight:700; font-size:14px}
+.stat .e{font-size:26px}
+
+/* SECTION HEAD */
+.sh{display:flex; align-items:end; justify-content:space-between; gap:12px; margin-bottom:16px; flex-wrap:wrap}
+.sh h2{font-size:32px}
+.sh p{margin:4px 0 0; color:var(--soft)}
+.toggle{display:flex; gap:8px; align-items:center; font-weight:700; color:var(--soft); font-size:14px}
+
+/* MATCHES */
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:18px}
+.match{overflow:hidden; display:flex; flex-direction:column; position:relative}
+.match .ph{position:relative; aspect-ratio:1; background:#f1ece6}
+.match .ph img{width:100%; height:100%; object-fit:cover; display:block}
+.match .ph .her{position:absolute; right:10px; bottom:10px; width:34%; aspect-ratio:1; border-radius:14px; border:3px solid #fff; object-fit:cover; box-shadow:var(--shadow); display:none}
+.match.compare .ph .her{display:block}
+.score{position:absolute; left:10px; top:10px; padding:6px 11px; border-radius:999px; font-weight:800; font-size:13px; color:#fff}
+.s-hi{background:#e2504a} .s-md{background:#f39a3d} .s-lo{background:#8f8a99}
+.match .bd{padding:14px 16px 16px; display:flex; flex-direction:column; gap:6px; flex:1}
+.match h3{font-size:20px}
+.match .org{color:var(--soft); font-size:14px; font-weight:700}
+.match ul{margin:2px 0 6px; padding-left:18px; font-size:13.5px; color:var(--soft)}
+.match .act{display:flex; flex-wrap:wrap; gap:6px; margin-top:auto}
+.match.dismissed{opacity:.45}
+.match.yes{outline:4px solid var(--sage)}
+.badge-stale{position:absolute; right:10px; top:10px; background:#fff; color:var(--soft); padding:4px 9px; border-radius:999px; font-size:12px; font-weight:800}
+.empty{padding:40px 26px; text-align:center}
+.empty .e{font-size:64px}
+.empty h3{font-size:24px; margin:8px 0}
+.empty p{color:var(--soft); max-width:520px; margin:0 auto}
+
+/* PROFILE */
+.profile{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:22px; align-items:start}
+.gallery,.facts{min-width:0}
+.gallery{padding:16px}
+.main-photo{position:relative; border-radius:16px; overflow:hidden; aspect-ratio:1; max-height:560px; margin:0 auto; background:#eee}
+.main-photo img{width:100%; height:100%; object-fit:cover; display:block}
+.thumbs{display:flex; gap:8px; overflow-x:auto; padding:12px 2px 4px}
+.thumbs img{width:72px; height:72px; object-fit:cover; border-radius:12px; cursor:pointer; opacity:.6; border:3px solid transparent; flex-shrink:0}
+.thumbs img.on{opacity:1; border-color:var(--coral)}
+.rev{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; align-items:center}
+.rev b{font-size:13px; color:var(--soft)}
+.facts{padding:24px}
+.facts h2{font-size:30px}
+.facts .id{display:inline-block; margin:8px 0 14px; background:var(--sun-l); color:#8a6400}
+dl{display:grid; grid-template-columns:auto 1fr; gap:9px 14px; margin:0}
+dt{font-weight:800; color:var(--soft); font-size:14px}
+dd{margin:0; font-weight:700}
+.spots{margin-top:18px; padding:14px 16px; border-radius:16px; background:var(--pink-l); font-size:14.5px}
+
+/* HAND SEARCH */
+.links{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px}
+.lk{padding:18px; text-decoration:none; color:inherit; display:flex; gap:12px; align-items:flex-start; transition:transform .15s}
+.lk:hover{transform:translateY(-3px)}
+.lk .e{font-size:28px}
+.lk b{display:block; font-family:Fredoka,Nunito,sans-serif; font-size:17px}
+.lk span{color:var(--soft); font-size:13.5px}
+
+/* LOG */
+.log{padding:8px 0}
+.run{display:flex; gap:12px; align-items:center; padding:12px 18px; border-bottom:1px dashed #eee; flex-wrap:wrap}
+.run:last-child{border-bottom:0}
+.run time{font-weight:800; min-width:170px}
+.chip{font-size:12px; font-weight:800; padding:4px 9px; border-radius:999px}
+.c-ok{background:var(--sage-l); color:#3f6b49} .c-bad{background:#ffe1de; color:#b83a2f} .c-off{background:#f0eef3; color:#8f8a99}
+
+footer{padding:40px 0 60px; text-align:center; color:var(--soft)}
+footer .paws{font-size:26px; letter-spacing:8px}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr; padding-top:20px}
+  .polaroids{height:360px; max-width:420px; margin:0 auto; width:100%}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .profile{grid-template-columns:1fr}
+  .quote{flex-direction:column; align-items:flex-start}
+  .quote .btn{margin-left:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div>
+      <div class="brand">🐾 Daptin Finder</div>
+      <h1>Bring <span>Daptin</span> home.</h1>
+      <p class="lead">Our spotted girl left Memphis Animal Services for a rescue before we could adopt her. This little robot sniffs through rescue listings three times a day so we can find her and bring her home.</p>
+      <span class="pill status"><span class="dot"></span><span id="statusText">Searching</span></span>
+      <div class="meta-row">
+        <span class="pill">🕒 Last sniff: <span id="lastRun">pending</span></span>
+        <span class="pill">⏭️ Next: <span id="nextRun"></span></span>
+      </div>
+      <a class="btn coral" href="#matches">See possible matches</a>
+      <a class="btn ghost" href="#daptin">Meet Daptin</a>
+    </div>
+    <div class="polaroids">
+      <div class="pol"><img src="img/mas-02-sit-front.jpg" alt="Daptin sitting on turf"><div class="cap">those ears 💕</div></div>
+      <div class="pol"><img src="img/mas-07-sit-left.jpg" alt="Daptin in her pink collar"><div class="cap">pink collar girl</div></div>
+      <div class="pol"><div class="tape"></div><img src="img/mas-06-lying.jpg" alt="Daptin lying in the sun"><div class="cap">Daptin C's 🐾</div></div>
+    </div>
+  </header>
+
+  <section>
+    <div class="card quote">
+      <div class="big">🐶</div>
+      <div>
+        <blockquote id="quote">Today could be the day.</blockquote>
+        <small id="quoteSub">Daily pep talk</small>
+      </div>
+      <button class="btn ghost" id="nextQuote">Another treat 🦴</button>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="card stat"><div class="e">📅</div><div class="n" id="sDays">1</div><div class="l">days searching</div></div>
+    <div class="card stat"><div class="e">🔎</div><div class="n" id="sRuns">0</div><div class="l">scans run</div></div>
+    <div class="card stat"><div class="e">🐕</div><div class="n" id="sDogs">0</div><div class="l">dogs sniffed out</div></div>
+    <div class="card stat"><div class="e">✨</div><div class="n" id="sMatches">0</div><div class="l">possible matches</div></div>
+  </section>
+
+  <section id="matches">
+    <div class="sh">
+      <div>
+        <h2>Possible matches</h2>
+        <p>Ranked by how much each dog looks like Daptin. Tap compare to put her photo next to theirs.</p>
+      </div>
+      <label class="toggle"><input type="checkbox" id="hideNo"> Hide "not her"</label>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="daptin" class="profile">
+    <div class="card gallery">
+      <div class="main-photo"><img id="mainPhoto" src="img/mas-01-lookup.jpg" alt="Daptin"></div>
+      <div class="thumbs" id="thumbs"></div>
+      <div class="rev"><b>Reverse search this photo:</b>
+        <a class="btn small coral" id="revLens" target="_blank" rel="noopener">Google Lens</a>
+        <a class="btn small ghost" id="revTin" target="_blank" rel="noopener">TinEye</a>
+        <a class="btn small sage" id="revBing" target="_blank" rel="noopener">Bing</a>
+      </div>
+    </div>
+    <div class="card facts">
+      <h2>Meet Daptin C's</h2>
+      <span class="pill id">🪪 MAS-A-61195</span>
+      <dl>
+        <dt>Sex</dt><dd>Female</dd>
+        <dt>Age</dt><dd id="age">about 7 months</dd>
+        <dt>Weight</dt><dd>~30 lbs (Nov 2026)</dd>
+        <dt>Look</dt><dd>Leopard merle coat, gray with black spots</dd>
+        <dt>Ears</dt><dd>Soft, floppy and black</dd>
+        <dt>Eyes</dt><dd>Warm amber-brown</dd>
+        <dt>Probably listed as</dt><dd>Catahoula Leopard Dog mix</dd>
+        <dt>Left MAS</dt><dd>Late Nov 2026, to a rescue partner</dd>
+      </dl>
+      <div class="spots">🔍 <b>Spotting tip:</b> rescues almost always rename dogs. Her spot pattern won't change, so match the dark patches on her face and front legs, plus that one black ear that flips up.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sh"><div><h2>Sniff around by hand</h2><p>Facebook and Instagram can't be scanned automatically, so these open the right searches for you.</p></div></div>
+    <div class="links" id="links"></div>
+  </section>
+
+  <section>
+    <div class="sh"><div><h2>Scan log</h2><p>Runs every day at 6 AM, 12 PM and 5 PM Memphis time.</p></div></div>
+    <div class="card log" id="log"></div>
+  </section>
+
+  <footer>
+    <div class="paws">🐾🐾🐾</div>
+    <p>Made with love for Daptin. Hold on, sweet girl, we're coming.</p>
+  </footer>
+</div>
+
+<script>
+const PHOTOS = ["mas-01-lookup","mas-02-sit-front","mas-03-head-tilt","mas-04-sit-side","mas-05-leash","mas-06-lying","mas-07-sit-left","cage-01","cage-02","cage-03","cage-04"];
+const QUOTES = [
+  "Today could be the day.",
+  "Every scan is one step closer to bringing Daptin home.",
+  "Rescues can rename her, but they can't rename those spots.",
+  "Somewhere out there, a spotted girl is waiting. We'll find her.",
+  "Good dogs find their way home. Sometimes they just need a little help.",
+  "Patience is a leash that always leads somewhere good.",
+  "No rescue unchecked, no photo unsniffed.",
+  "One more scan, one more chance, one more wag closer.",
+  "Leopard spots don't change, and neither does our love.",
+  "Nose to the ground, like a good Catahoula would.",
+  "Hope has four paws and a pink collar.",
+  "Big ears, big heart, big search party.",
+  "The best things are worth the walk.",
+  "Keep calm and keep sniffing.",
+  "She's out there making some foster family smile. Next, it's our turn.",
+  "A home is waiting with her name on it.",
+  "Lost listings don't stay lost when you look three times a day.",
+  "Every 'not her' gets us closer to 'that's her!'",
+];
+const START = new Date("2026-11-29T12:00:00-06:00");
+const BORN = new Date("2026-05-04T00:00:00-05:00");
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = {
+  get(k, d){ try{ return JSON.parse(localStorage.getItem(k)) ?? d }catch(e){ return d } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)) }catch(e){} }
+};
+
+// quotes: one per day, plus a button
+let qi = Math.floor(Date.now() / 864e5) % QUOTES.length;
+function showQuote(){ const q=$("#quote"); q.style.opacity=0; setTimeout(()=>{ q.textContent=QUOTES[qi]; q.style.opacity=1 },200) }
+$("#nextQuote").onclick = () => { qi = (qi + 1) % QUOTES.length; $("#quoteSub").textContent = "Extra treat 🦴"; showQuote(); };
+showQuote();
+
+// age
+const months = Math.round((Date.now() - BORN) / (30.44 * 864e5));
+$("#age").textContent = `about ${months} months`;
+
+// next run (6, 12, 17 Chicago)
+function chicagoParts(d){
+  const f = new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",hour:"numeric",hour12:false,weekday:"short"});
+  return f.formatToParts(d).reduce((o,p)=>(o[p.type]=p.value,o),{});
+}
+function nextRunText(){
+  const h = +chicagoParts(new Date()).hour % 24;
+  const slots = [6,12,17]; const n = slots.find(s => s > h);
+  const lab = s => s===12 ? "12 PM" : (s<12 ? s+" AM" : (s-12)+" PM");
+  return n ? `today ${lab(n)}` : `tomorrow 6 AM`;
+}
+$("#nextRun").textContent = nextRunText();
+$("#sDays").textContent = Math.max(1, Math.ceil((Date.now() - START) / 864e5));
+
+function ago(iso){
+  const s = (Date.now() - new Date(iso)) / 1000;
+  if (s < 90) return "just now";
+  if (s < 3600) return Math.round(s/60) + " min ago";
+  if (s < 86400) return Math.round(s/3600) + " hr ago";
+  const d = Math.round(s/86400); return d + (d===1 ? " day ago" : " days ago");
+}
+function fmt(iso){ return new Date(iso).toLocaleString("en-US",{timeZone:"America/Chicago",weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}) }
+
+// gallery + reverse search
+let cur = 0;
+const abs = p => new URL(p, location.href).href;
+function setPhoto(i){
+  cur = i; const src = `img/${PHOTOS[i]}.jpg`; $("#mainPhoto").src = src;
+  document.querySelectorAll("#thumbs img").forEach((t,j)=>t.classList.toggle("on", j===i));
+  const u = encodeURIComponent(abs(src));
+  $("#revLens").href = `https://lens.google.com/uploadbyurl?url=${u}`;
+  $("#revTin").href = `https://tineye.com/search?url=${u}`;
+  $("#revBing").href = `https://www.bing.com/images/search?view=detailv2&iss=sbi&q=imgurl:${u}`;
+}
+$("#thumbs").innerHTML = PHOTOS.map((p,i)=>`<img src="img/${p}.jpg" alt="Daptin photo ${i+1}" data-i="${i}">`).join("");
+$("#thumbs").onclick = e => { if (e.target.dataset.i) setPhoto(+e.target.dataset.i) };
+setPhoto(0);
+
+// hand-search links
+const fb = q => `https://www.facebook.com/search/posts?q=${encodeURIComponent(q)}`;
+const LINKS = [
+  ["📘","Facebook: Catahoula pup Memphis", "Recent posts from rescues and fosters", fb("catahoula puppy rescue Memphis")],
+  ["📘","Facebook: \"Daptin\"", "In case a rescue kept her name", fb("Daptin dog")],
+  ["📘","Facebook: MAS rescue pulls", "Rescues often post who they pulled", fb("pulled from Memphis Animal Services catahoula")],
+  ["📸","Instagram #catahoulapuppy", "Fosters love this tag", "https://www.instagram.com/explore/tags/catahoulapuppy/"],
+  ["📸","Instagram #adoptmas", "Memphis Animal Services community", "https://www.instagram.com/explore/tags/adoptmas/"],
+  ["🐾","Petfinder: female Catahoula pups", "Near Memphis, newest first", "https://www.petfinder.com/search/dogs-for-adoption/us/tn/memphis/?age%5B0%5D=Baby&age%5B1%5D=Young&breed%5B0%5D=Catahoula%20Leopard%20Dog&gender%5B0%5D=female&sort%5B0%5D=recently_added"],
+  ["🏠","Adopt-a-Pet: Memphis rescues", "Every shelter and rescue page nearby", "https://www.adoptapet.com/dog-shelters/tennessee/memphis"],
+  ["🔎","Google: \"Daptin\" dog", "Catch any page that mentions her", "https://www.google.com/search?q=%22Daptin%22+dog+rescue"],
+  ["📞","Call MAS", "901-636-1416 · ask about MAS-A-61195", "tel:9016361416"],
+];
+$("#links").innerHTML = LINKS.map(([e,t,s,u])=>`<a class="card lk" href="${u}" target="_blank" rel="noopener"><span class="e">${e}</span><div><b>${esc(t)}</b><span>${esc(s)}</span></div></a>`).join("");
+
+// matches
+let DATA = {candidates:[], runs:[], stats:{}};
+const verdicts = store.get("daptin-verdicts", {});
+function scoreClass(s){ return s>=70 ? "s-hi" : s>=50 ? "s-md" : "s-lo" }
+function renderMatches(){
+  const hide = $("#hideNo").checked;
+  const list = DATA.candidates.filter(c => !(hide && verdicts[c.key]==="no"));
+  $("#sMatches").textContent = DATA.candidates.filter(c=>verdicts[c.key]!=="no").length;
+  if (!list.length){
+    $("#grid").innerHTML = `<div class="card empty" style="grid-column:1/-1"><div class="e">🐕‍🦺</div>
+      <h3>${DATA.runs.length ? "No look-alikes yet" : "First sniff coming soon"}</h3>
+      <p>${DATA.runs.length ? "Every scan rules out more dogs. The moment a spotted girl who looks like Daptin shows up on a rescue listing, she'll appear right here." : "The scanner hasn't finished its first run yet. Check back after the next scheduled sniff."}</p></div>`;
+    return;
+  }
+  $("#grid").innerHTML = list.map(c => {
+    const v = verdicts[c.key];
+    const herPhoto = `img/${PHOTOS[1]}.jpg`;
+    return `<article class="card match ${v==="no"?"dismissed":""} ${v==="yes"?"yes":""}" data-key="${esc(c.key)}">
+      <div class="ph">
+        <img src="${esc(c.image || (c.images||[])[0] || "")}" alt="${esc(c.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.opacity=.2">
+        <img class="her" src="${herPhoto}" alt="Daptin for comparison">
+        <span class="score ${scoreClass(c.score)}">${Math.round(c.score)}% match</span>
+        ${c.stale ? `<span class="badge-stale">listing may be gone</span>` : ""}
+      </div>
+      <div class="bd">
+        <h3>${esc(c.name || "Unnamed pup")}</h3>
+        <div class="org">${esc([c.org, c.location].filter(Boolean).join(" · ") || c.source)}</div>
+        <ul>${(c.reasons||[]).slice(0,3).map(r=>`<li>${esc(r)}</li>`).join("")}<li>Found ${esc(ago(c.first_seen))} via ${esc(c.source)}</li></ul>
+        <div class="act">
+          <a class="btn small coral" href="${esc(c.url)}" target="_blank" rel="noopener">View listing</a>
+          <button class="btn small ghost" data-a="compare">Compare</button>
+          <button class="btn small sage" data-a="yes">That's her! 💖</button>
+          <button class="btn small ghost" data-a="no">Not her</button>
+        </div>
+      </div></article>`;
+  }).join("");
+}
+$("#grid").onclick = e => {
+  const b = e.target.closest("button[data-a]"); if (!b) return;
+  const card = b.closest(".match"), key = card.dataset.key, a = b.dataset.a;
+  if (a === "compare") { card.classList.toggle("compare"); return; }
+  verdicts[key] = verdicts[key] === a ? undefined : a;
+  store.set("daptin-verdicts", verdicts);
+  renderMatches();
+};
+$("#hideNo").onchange = renderMatches;
+
+function renderLog(){
+  const runs = DATA.runs || [];
+  if (!runs.length){ $("#log").innerHTML = `<div class="run">No scans yet. The first one runs at the next scheduled time.</div>`; return; }
+  $("#log").innerHTML = runs.slice(0,12).map(r => `<div class="run"><time>${esc(fmt(r.at))}</time>
+    <span>${r.scored} new dogs checked${r.alerts?` · <b>${r.alerts} alert${r.alerts>1?"s":""}</b>`:""}</span>
+    ${(r.sources||[]).map(s=>`<span class="chip ${s.ok===true?(s.note?"c-bad":"c-ok"):s.ok===false?"c-bad":"c-off"}" title="${esc(s.note||"")}">${esc(s.source)}${s.ok===true?` ${s.found}`:s.ok===false?" ✗":" off"}</span>`).join("")}
+  </div>`).join("");
+}
+
+fetch("data/results.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(d => {
+  if (d) DATA = d;
+  const st = DATA.stats || {};
+  $("#sRuns").textContent = st.total_runs || 0;
+  $("#sDogs").textContent = (st.dogs_checked || 0).toLocaleString();
+  if (st.last_run){ $("#lastRun").textContent = ago(st.last_run); }
+  const yes = DATA.candidates.some(c => verdicts[c.key]==="yes");
+  const hot = DATA.candidates.filter(c => c.score >= 70 && verdicts[c.key]!=="no").length;
+  $("#statusText").textContent = yes ? "We think we found her! 💖" : hot ? `${hot} strong lead${hot>1?"s":""} to check` : "Searching for Daptin";
+  renderMatches(); renderLog();
+}).catch(() => { renderMatches(); renderLog(); });
+</script>
+</body>
+</html>

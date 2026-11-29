@@ -1,0 +1,95 @@
+"""Generic rescue-website scan: grab every photo on adoption pages, group by the link it sits in."""
+import hashlib
+import re
+from urllib.parse import urljoin, urlparse
+
+from .. import config
+from ..common import Candidate, get, strip_tags
+
+IMG_TAG = re.compile(r'<img\b[^>]*>', re.I)
+ATTR = lambda name: re.compile(r'\b%s=["\']([^"\']+)' % name, re.I)  # noqa: E731
+SRC, DATASRC, ALT = ATTR("src"), ATTR("data-src"), ATTR("alt")
+SRCSET = re.compile(r'\b(?:data-)?srcset=["\']([^"\']+)', re.I)
+HREF = re.compile(r'<a\b[^>]*href=["\']([^"\'#]+)["\'][^>]*>(.*?)</a>', re.I | re.S)
+SKIP = re.compile(r'logo|icon|sprite|banner|favicon|donate|sponsor|badge|\.svg|\.gif|facebook|instagram|paypal', re.I)
+FOLLOW = re.compile(r'adopt|available|dogs|pups|puppies|our-animals|pets', re.I)
+
+
+def _best_src(tag, base):
+    ss = SRCSET.search(tag)
+    if ss:
+        parts = [p.strip().split(" ")[0] for p in ss.group(1).split(",") if p.strip()]
+        if parts:
+            return urljoin(base, parts[-1])
+    m = DATASRC.search(tag) or SRC.search(tag)
+    return urljoin(base, m.group(1)) if m else None
+
+
+def _scan_page(url, org):
+    html = get(url).text
+    cands = {}
+    # images inside links -> one candidate per link
+    for href, inner in HREF.findall(html):
+        for tag in IMG_TAG.findall(inner):
+            src = _best_src(tag, url)
+            if not src or SKIP.search(src) or src.startswith("data:"):
+                continue
+            link = urljoin(url, href)
+            alt = (ALT.search(tag).group(1) if ALT.search(tag) else "")
+            c = cands.setdefault(link, {"imgs": [], "text": strip_tags(inner) + " " + alt})
+            if src not in c["imgs"]:
+                c["imgs"].append(src)
+    # loose images (galleries without links)
+    for tag in IMG_TAG.findall(html):
+        src = _best_src(tag, url)
+        if not src or SKIP.search(src) or src.startswith("data:"):
+            continue
+        if any(src in c["imgs"] for c in cands.values()):
+            continue
+        alt = (ALT.search(tag).group(1) if ALT.search(tag) else "")
+        cands.setdefault(src, {"imgs": [src], "text": alt, "loose": True})
+    follow = []
+    host = urlparse(url).netloc
+    for href, _ in HREF.findall(html):
+        full = urljoin(url, href)
+        if urlparse(full).netloc == host and FOLLOW.search(urlparse(full).path) and full not in follow:
+            follow.append(full)
+    return cands, follow[:4]
+
+
+def fetch(state, log):
+    out, total, failed = [], 0, []
+    for site in config.RESCUE_SITES:
+        try:
+            pages = [site["url"]]
+            cands, follow = _scan_page(site["url"], site["name"])
+            for f in follow:
+                if f in pages:
+                    continue
+                pages.append(f)
+                try:
+                    more, _ = _scan_page(f, site["name"])
+                    for k, v in more.items():
+                        cands.setdefault(k, v)
+                except Exception as e:  # noqa: BLE001
+                    log(f"site {f} failed: {e}")
+        except Exception as e:  # noqa: BLE001
+            log(f"site {site['name']} failed: {e}")
+            failed.append(site["name"])
+            continue
+        n = 0
+        for link, c in cands.items():
+            if total >= config.SITE_MAX_IMAGES:
+                break
+            key = "site:" + hashlib.sha1((link + "|" + c["imgs"][0]).encode()).hexdigest()[:16]
+            name = re.sub(r"\s+", " ", c["text"]).strip()[:60] or "Photo on " + site["name"]
+            out.append(Candidate(key=key, source="Rescue site", name=name,
+                                 url=link if not c.get("loose") else site["url"],
+                                 images=c["imgs"][:3], org=site["name"], text=c["text"]))
+            n += 1
+            total += len(c["imgs"][:3])
+        log(f"site {site['name']}: {n} photo groups from {len(pages)} pages")
+    if failed and len(failed) == len(config.RESCUE_SITES):
+        raise RuntimeError("all rescue sites failed")
+    fetch.note = ("failed: " + ", ".join(failed)) if failed else ""
+    return out

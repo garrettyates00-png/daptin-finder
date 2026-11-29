@@ -1,0 +1,66 @@
+name: Daptin Finder scan
+
+on:
+  schedule:
+    # 6 AM, 12 PM, 5 PM America/Chicago. Both CST and CDT hours listed; gate.py keeps the right ones.
+    - cron: "3 11,12,17,18,22,23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daptin-finder
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Gate on Memphis time
+        id: gate
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: python finder/gate.py
+
+      - name: Cache CLIP model
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: clip-vitb32-laion2b-v1
+
+      - name: Install
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+
+      - name: Scan
+        if: steps.gate.outputs.run == 'true'
+        env:
+          RESCUEGROUPS_KEY: ${{ secrets.RESCUEGROUPS_KEY }}
+          PETFINDER_KEY: ${{ secrets.PETFINDER_KEY }}
+          PETFINDER_SECRET: ${{ secrets.PETFINDER_SECRET }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: python -m finder.run
+
+      - name: Save results
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          git config user.name "daptin-finder-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/data
+          git diff --cached --quiet || git commit -m "scan $(TZ=America/Chicago date '+%Y-%m-%d %I:%M %p')"
+          git pull --rebase -X theirs origin ${{ github.ref_name }} || true
+          git push
