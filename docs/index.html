@@ -98,6 +98,14 @@ section{margin:38px 0}
 .match.dismissed{opacity:.45}
 .match.yes{outline:4px solid var(--sage)}
 .badge-stale{position:absolute; right:10px; top:10px; background:#fff; color:var(--soft); padding:4px 9px; border-radius:999px; font-size:12px; font-weight:800}
+.loose{margin-top:22px}
+.loose summary{cursor:pointer; list-style:none; padding:16px 20px; border-radius:var(--r); background:var(--sun-l); display:flex; flex-wrap:wrap; gap:4px 14px; align-items:baseline}
+.loose summary::-webkit-details-marker{display:none}
+.loose summary span{font-family:Fredoka,Nunito,sans-serif; font-size:21px; font-weight:600}
+.loose summary b{background:#fff; border-radius:999px; padding:1px 10px; margin-left:4px; font-size:15px}
+.loose summary small{color:var(--soft); font-weight:700}
+.loose[open] summary{margin-bottom:16px}
+.loose .match{opacity:.92}
 .empty{padding:40px 26px; text-align:center}
 .empty .e{font-size:64px}
 .empty h3{font-size:24px; margin:8px 0}
@@ -201,6 +209,10 @@ footer .paws{font-size:26px; letter-spacing:8px}
       <label class="toggle"><input type="checkbox" id="hideNo"> Hide "not her"</label>
     </div>
     <div class="grid" id="grid"></div>
+    <details class="loose" id="looseWrap">
+      <summary><span>🐾 Loose look-alikes <b id="looseCount">0</b></span><small>Weaker matches: similar build, coloring or vibe. Worth a quick glance.</small></summary>
+      <div class="grid" id="looseGrid"></div>
+    </details>
   </section>
 
   <section id="daptin" class="profile">
@@ -343,18 +355,26 @@ $("#links").innerHTML = LINKS.map(([e,t,s,u])=>`<a class="card lk" href="${u}" t
 // matches
 let DATA = {candidates:[], runs:[], stats:{}};
 const verdicts = store.get("daptin-verdicts", {});
+const STRONG = 45;
 function scoreClass(s){ return s>=70 ? "s-hi" : s>=50 ? "s-md" : "s-lo" }
 function renderMatches(){
   const hide = $("#hideNo").checked;
-  const list = DATA.candidates.filter(c => !(hide && verdicts[c.key]==="no"));
-  $("#sMatches").textContent = DATA.candidates.filter(c=>verdicts[c.key]!=="no").length;
+  const all = DATA.candidates.filter(c => !(hide && verdicts[c.key]==="no"));
+  const list = all.filter(c => c.score >= STRONG);
+  const loose = all.filter(c => c.score < STRONG);
+  $("#sMatches").textContent = DATA.candidates.filter(c=>verdicts[c.key]!=="no" && c.score >= STRONG).length;
+  $("#looseCount").textContent = loose.length;
+  $("#looseWrap").style.display = loose.length ? "" : "none";
+  $("#looseGrid").innerHTML = loose.map(card).join("");
   if (!list.length){
     $("#grid").innerHTML = `<div class="card empty" style="grid-column:1/-1"><div class="e">🐕‍🦺</div>
-      <h3>${DATA.runs.length ? "No look-alikes yet" : "First sniff coming soon"}</h3>
-      <p>${DATA.runs.length ? "Every scan rules out more dogs. The moment a spotted girl who looks like Daptin shows up on a rescue listing, she'll appear right here." : "The scanner hasn't finished its first run yet. Check back after the next scheduled sniff."}</p></div>`;
+      <h3>${DATA.runs.length ? "No strong matches yet" : "First sniff coming soon"}</h3>
+      <p>${DATA.runs.length ? "Every scan rules out more dogs. The moment a spotted girl who looks like Daptin shows up on a rescue listing, she'll appear right here." + (loose.length ? " Peek at the loose look-alikes below in the meantime." : "") : "The scanner hasn't finished its first run yet. Check back after the next scheduled sniff."}</p></div>`;
     return;
   }
-  $("#grid").innerHTML = list.map(c => {
+  $("#grid").innerHTML = list.map(card).join("");
+}
+function card(c){
     const v = verdicts[c.key];
     const herPhoto = `img/${PHOTOS[1]}.jpg`;
     return `<article class="card match ${v==="no"?"dismissed":""} ${v==="yes"?"yes":""}" data-key="${esc(c.key)}">
@@ -375,16 +395,17 @@ function renderMatches(){
           <button class="btn small ghost" data-a="no">Not her</button>
         </div>
       </div></article>`;
-  }).join("");
 }
-$("#grid").onclick = e => {
+function onCardClick(e){
   const b = e.target.closest("button[data-a]"); if (!b) return;
   const card = b.closest(".match"), key = card.dataset.key, a = b.dataset.a;
   if (a === "compare") { card.classList.toggle("compare"); return; }
   verdicts[key] = verdicts[key] === a ? undefined : a;
   store.set("daptin-verdicts", verdicts);
   renderMatches();
-};
+}
+$("#grid").onclick = onCardClick;
+$("#looseGrid").onclick = onCardClick;
 $("#hideNo").onchange = renderMatches;
 
 function renderLog(){

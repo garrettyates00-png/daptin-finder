@@ -18,7 +18,7 @@ COAT_TERMS = ["catahoula", "leopard", "merle", "blue merle", "spotted", "speckle
 FROM_MAS_TERMS = ["memphis animal services", "from mas", "pulled from mas", "mas pull", "memphis shelter"]
 
 # Scores (0-100)
-SHOW_THRESHOLD = 35         # appears on the site
+SHOW_THRESHOLD = 10         # saved to the site (45+ = strong, 10-44 = loose look-alike)
 ALERT_THRESHOLD = 70        # push notification
 
 # Adopt-a-Pet returns empty pages to automated requests (checked 2026-11-29), so it's off.

@@ -85,7 +85,7 @@ def main():
     # Candidates not seen in 21 days are probably adopted/removed: mark stale instead of deleting.
     for c in by_key.values():
         c["stale"] = c.get("last_seen", now) < _days_ago(21)
-    cands = sorted(by_key.values(), key=lambda c: (-c["score"], c.get("first_seen", "")))[:80]
+    cands = sorted(by_key.values(), key=lambda c: (-c["score"], c.get("first_seen", "")))[:120]
 
     run = {"at": now, "secs": round(time.time() - started), "scored": scored, "alerts": len(new_hits),
            "sources": source_status, "clip": bool(matcher.clip)}
