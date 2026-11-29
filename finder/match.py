@@ -86,11 +86,11 @@ class Matcher:
             for rp, rd in self.ref_hashes:
                 best_hash = min(best_hash, min(p - rp, d - rd))
         # <=8 bits: same photo. 9-14: likely same photo, heavier edits.
-        hash_score = 100 if best_hash <= 8 else (85 if best_hash <= 12 else (60 if best_hash <= 16 else 0))
+        hash_score = 100 if best_hash <= 8 else (80 if best_hash <= 11 else 0)
         if self.clip:
             sim = float((self._embed([im]) @ self.ref_emb.T).max())
-            # Calibrated loosely: random dogs ~0.55-0.70, similar merle pups ~0.78+, same dog ~0.85+
-            vis = max(0.0, min(1.0, (sim - 0.68) / (0.93 - 0.68))) * 90
+            # Calibrated on first live run: unrelated dogs land 0.75-0.86; same dog should be 0.92+
+            vis = max(0.0, min(1.0, (sim - 0.80) / (0.95 - 0.80))) * 90
             det = {"hash_bits": int(best_hash), "clip": round(sim, 3)}
         else:
             sim = float((self.ref_hist @ self._hist(im)).max())
@@ -123,7 +123,7 @@ class Matcher:
                 continue
             if s > best:
                 best, best_det, best_img = s, det, url
-        if best_det.get("hash_bits", 64) <= 12:
+        if best_det.get("hash_bits", 64) <= 11:
             reasons.insert(0, "photo matches one of hers (reposted MAS photo)")
         elif best >= 55:
             reasons.insert(0, "looks very similar to her")

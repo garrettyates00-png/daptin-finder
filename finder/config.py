@@ -53,7 +53,6 @@ RESCUE_SITES = [
     {"name": "ALIVE Rescue Memphis", "url": "https://aliverescuememphis.org/"},
     {"name": "Blues City Animal Rescue", "url": "https://bluescityanimalrescue.org/"},
     {"name": "HappiDog Animal Rescue", "url": "https://happidogrescue.com/"},
-    {"name": "Wilson Animal Rescue", "url": "https://wilsonanimalrescue.com/"},
     {"name": "Streetdog Foundation", "url": "https://www.streetdogfoundation.org/"},
     {"name": "Humane Society of Memphis & Shelby County", "url": "https://www.memphishumane.org/"},
 ]

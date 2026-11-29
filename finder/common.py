@@ -29,8 +29,13 @@ def get(url, **kw):
             r = session().get(url, **kw)
             if r.status_code in (429, 500, 502, 503, 504):
                 raise requests.HTTPError(f"{r.status_code} for {url}")
-            r.raise_for_status()
+            r.raise_for_status()  # 403/404 re-raised below without retry
             return r
+        except requests.HTTPError as e:
+            if e.response is not None and 400 <= e.response.status_code < 500 and e.response.status_code != 429:
+                raise
+            last = e
+            time.sleep(1.5 * (attempt + 1))
         except Exception as e:  # noqa: BLE001
             last = e
             time.sleep(1.5 * (attempt + 1))

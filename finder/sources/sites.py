@@ -11,7 +11,8 @@ ATTR = lambda name: re.compile(r'\b%s=["\']([^"\']+)' % name, re.I)  # noqa: E73
 SRC, DATASRC, ALT = ATTR("src"), ATTR("data-src"), ATTR("alt")
 SRCSET = re.compile(r'\b(?:data-)?srcset=["\']([^"\']+)', re.I)
 HREF = re.compile(r'<a\b[^>]*href=["\']([^"\'#]+)["\'][^>]*>(.*?)</a>', re.I | re.S)
-SKIP = re.compile(r'logo|icon|sprite|banner|favicon|donate|sponsor|badge|\.svg|\.gif|facebook|instagram|paypal', re.I)
+SKIP = re.compile(r'logo|icon|sprite|banner|favicon|donate|sponsor|badge|footer|/plugins/|/assets/images/|flag|screen-shot|\.svg|\.gif|facebook|instagram|paypal|cdn11\.editmysite', re.I)
+FILENAME = re.compile(r'^[\w%+.,()-]+\.(?:jpe?g|png|webp)$', re.I)
 FOLLOW = re.compile(r'adopt|available|dogs|pups|puppies|our-animals|pets', re.I)
 
 
@@ -77,12 +78,18 @@ def fetch(state, log):
             log(f"site {site['name']} failed: {e}")
             failed.append(site["name"])
             continue
-        n = 0
+        n, used = 0, set()
         for link, c in cands.items():
+            c["imgs"] = [u for u in c["imgs"] if u.split("?")[0] not in used]
+            if not c["imgs"]:
+                continue
+            used.update(u.split("?")[0] for u in c["imgs"])
             if total >= config.SITE_MAX_IMAGES:
                 break
             key = "site:" + hashlib.sha1((link + "|" + c["imgs"][0]).encode()).hexdigest()[:16]
-            name = re.sub(r"\s+", " ", c["text"]).strip()[:60] or "Photo on " + site["name"]
+            name = re.sub(r"\s+", " ", c["text"]).strip()[:60]
+            if not name or FILENAME.match(name) or len(name) < 2:
+                name = "Photo on " + site["name"]
             out.append(Candidate(key=key, source="Rescue site", name=name,
                                  url=link if not c.get("loose") else site["url"],
                                  images=c["imgs"][:3], org=site["name"], text=c["text"]))
