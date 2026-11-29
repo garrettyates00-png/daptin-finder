@@ -114,18 +114,19 @@ class Matcher:
             reasons.append("mentions Memphis Animal Services")
         if cand.sex.lower().startswith("f") or re.search(r"\bfemale\b|\bshe\b|\bher\b", text):
             bonus += 2
-        best, best_det, best_img = 0.0, {}, None
+        best, best_det, best_img, best_hash = 0.0, {}, None, None
         for url in cand.images[:5]:
             try:
-                s, det = self.image_score(load_image(url))
+                im = load_image(url)
+                s, det = self.image_score(im)
             except Exception as e:  # noqa: BLE001
                 log(f"  image fail {url[:90]}: {e}")
                 continue
-            if s > best:
-                best, best_det, best_img = s, det, url
+            if s > best or best_img is None:
+                best, best_det, best_img, best_hash = s, det, url, str(imagehash.phash(im))
         if best_det.get("hash_bits", 64) <= 11:
             reasons.insert(0, "photo matches one of hers (reposted MAS photo)")
         elif best >= 55:
             reasons.insert(0, "looks very similar to her")
         score = 100 if strong else min(99, best + bonus)
-        return round(score, 1), {"reasons": reasons, "best_image": best_img or (cand.images[0] if cand.images else None), **best_det}
+        return round(score, 1), {"reasons": reasons, "phash": best_hash, "best_image": best_img or (cand.images[0] if cand.images else None), **best_det}

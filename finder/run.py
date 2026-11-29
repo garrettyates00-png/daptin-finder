@@ -1,5 +1,7 @@
 """Entry point: python -m finder.run"""
 import json
+
+import imagehash
 import os
 import sys
 import time
@@ -69,12 +71,17 @@ def main():
             scored += 1
             fresh += 1
             seen[c.key] = {"score": score, "first_seen": now, "last_seen": now}
-            if score >= config.SHOW_THRESHOLD:
+            ph = det.get("phash")
+            dup = ph and any(o.get("phash") and imagehash.hex_to_hash(o["phash"]) - imagehash.hex_to_hash(ph) <= 6
+                             for o in by_key.values())
+            if dup:
+                log(f"  duplicate photo skipped: {c.name} | {c.url}")
+            if score >= config.SHOW_THRESHOLD and not dup:
                 rec = {"key": c.key, "source": c.source, "name": c.name, "url": c.url, "org": c.org,
                        "location": c.location, "sex": c.sex, "age": c.age, "breed": c.breed,
                        "image": det.get("best_image"), "images": c.images[:4], "score": score,
                        "reasons": det.get("reasons", []), "hash_bits": det.get("hash_bits"),
-                       "clip": det.get("clip"), "first_seen": now, "last_seen": now}
+                       "clip": det.get("clip"), "phash": ph, "first_seen": now, "last_seen": now}
                 by_key[c.key] = rec
                 log(f"  CANDIDATE {score:>5} {c.name} | {c.org} | {c.url}")
                 if score >= config.ALERT_THRESHOLD:
