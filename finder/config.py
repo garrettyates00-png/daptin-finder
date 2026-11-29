@@ -21,6 +21,10 @@ FROM_MAS_TERMS = ["memphis animal services", "from mas", "pulled from mas", "mas
 SHOW_THRESHOLD = 35         # appears on the site
 ALERT_THRESHOLD = 70        # push notification
 
+# Adopt-a-Pet returns empty pages to automated requests (checked 2026-11-29), so it's off.
+# The site links to Adopt-a-Pet for manual checks. Flip to True only if they offer access.
+ADOPTAPET_ENABLED = False
+
 # Adopt-a-Pet shelter ids near Memphis (from adoptapet.com/dog-shelters/tennessee/memphis)
 ADOPTAPET_SHELTERS = {
     66282: "Memphis Animal Services",

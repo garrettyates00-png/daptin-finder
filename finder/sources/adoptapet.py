@@ -53,6 +53,9 @@ def _pet(pet_id, url, org):
 
 
 def fetch(state, log):
+    if not config.ADOPTAPET_ENABLED:
+        log("adoptapet: disabled (site blocks automated requests)")
+        return None
     seen = state.setdefault("seen", {})
     out, opened, failed, seen_any = [], 0, 0, False
     for sid, org in config.ADOPTAPET_SHELTERS.items():

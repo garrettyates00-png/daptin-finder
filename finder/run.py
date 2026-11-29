@@ -54,7 +54,7 @@ def main():
             source_status.append({"source": label, "ok": False, "found": 0, "note": str(e)[:160]})
             continue
         if cands is None:
-            source_status.append({"source": label, "ok": None, "found": 0, "note": "not configured"})
+            source_status.append({"source": label, "ok": None, "found": 0, "note": getattr(mod.fetch, "off_note", "not configured")})
             continue
         fresh = 0
         for c in cands:
