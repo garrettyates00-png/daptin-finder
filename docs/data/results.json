@@ -2,6 +2,41 @@
  "candidates": [],
  "runs": [
   {
+   "at": "2026-11-29T19:22:32+00:00",
+   "secs": 29,
+   "scored": 80,
+   "alerts": 0,
+   "sources": [
+    {
+     "source": "Adopt-a-Pet",
+     "ok": false,
+     "found": 0,
+     "note": "shelter pages loaded but no pet links found (len=0 title=?)"
+    },
+    {
+     "source": "RescueGroups",
+     "ok": null,
+     "found": 0,
+     "note": "not configured"
+    },
+    {
+     "source": "Petfinder",
+     "ok": null,
+     "found": 0,
+     "note": "not configured"
+    },
+    {
+     "source": "Rescue sites",
+     "ok": true,
+     "found": 80,
+     "new": 80,
+     "secs": 22,
+     "note": ""
+    }
+   ],
+   "clip": true
+  },
+  {
    "at": "2026-11-29T19:12:04+00:00",
    "secs": 488,
    "scored": 120,
@@ -40,10 +75,10 @@
   }
  ],
  "stats": {
-  "total_runs": 1,
-  "dogs_checked": 0,
+  "total_runs": 2,
+  "dogs_checked": 80,
   "started": "2026-11-29T19:00:00+00:00",
-  "last_run": "2026-11-29T19:12:04+00:00"
+  "last_run": "2026-11-29T19:22:32+00:00"
  },
  "dog": {
   "name": "Daptin C's",
