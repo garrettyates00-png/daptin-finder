@@ -26,3 +26,16 @@ def notify(hit):
         session().post(f"https://ntfy.sh/{topic}", data=body.encode(), headers=headers, timeout=20)
     except Exception as e:  # noqa: BLE001
         print(f"notify failed: {e}")
+
+
+def notify_text(title, body, click=""):
+    topic = os.environ.get("NTFY_TOPIC", "").strip()
+    if not topic:
+        return
+    h = {"Title": title, "Tags": "dog,rotating_light", "Priority": "high"}
+    if click:
+        h["Click"] = click
+    try:
+        session().post(f"https://ntfy.sh/{topic}", data=body.encode(), headers=h, timeout=20)
+    except Exception as e:  # noqa: BLE001
+        print(f"notify failed: {e}")

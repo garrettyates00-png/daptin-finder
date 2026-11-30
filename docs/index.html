@@ -50,6 +50,8 @@ section{margin:38px 0}
 .status.behind .dot{background:#e0a21b; animation:none}
 .status .dot{width:10px; height:10px; border-radius:50%; background:#55a265; box-shadow:0 0 0 0 rgba(85,162,101,.6); animation:pulse 1.8s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(85,162,101,0)}100%{box-shadow:0 0 0 0 rgba(85,162,101,0)}}
+.mas-watch{margin-top:12px; padding:12px 16px; border-radius:16px; background:#fff; box-shadow:var(--shadow); font-weight:700; font-size:15px; max-width:520px}
+.mas-watch small{display:block; color:var(--soft); font-weight:600; font-size:12.5px; margin-top:2px}
 .meta-row{display:flex; flex-wrap:wrap; gap:10px; margin:16px 0 22px}
 .meta-row .pill{background:#fff; box-shadow:var(--shadow); color:var(--soft); font-weight:700}
 .polaroids{position:relative; height:440px}
@@ -170,6 +172,7 @@ footer .paws{font-size:26px; letter-spacing:8px}
       <h1>Bring <span>Daptin</span> home.</h1>
       <p class="lead">Our spotted girl left Memphis Animal Services for a rescue before we could adopt her. This little robot sniffs through rescue listings three times a day so we can find her and bring her home.</p>
       <span class="pill status"><span class="dot"></span><span id="statusText">Searching</span></span>
+      <div class="mas-watch" id="masWatch" hidden></div>
       <div class="meta-row">
         <span class="pill">🕒 Last sniff: <span id="lastRun">pending</span></span>
         <span class="pill">⏭️ Next: <span id="nextRun"></span></span>
@@ -439,6 +442,11 @@ fetch("data/results.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).the
   if (st.last_run){ $("#lastRun").textContent = ago(st.last_run); }
   const yes = DATA.candidates.some(c => verdicts[c.key]==="yes");
   const hot = DATA.candidates.filter(c => c.score >= 70 && verdicts[c.key]!=="no").length;
+  const mw = DATA.mas_watch;
+  if (mw && mw.status){
+    const el = $("#masWatch"); el.hidden = false;
+    el.innerHTML = `🏠 Her MAS page says: <a href="${esc(mw.url)}" target="_blank" rel="noopener">${esc(mw.status)}</a><small>Checked ${esc(ago(mw.checked))} · unchanged since ${esc(fmt(mw.since))}</small>`;
+  }
   const behind = st.last_run && (Date.now() - new Date(st.last_run)) > 8 * 3600e3;
   document.querySelector(".status").classList.toggle("behind", !!behind && !yes);
   if (behind && !yes){ $("#statusText").textContent = "Scanner is behind, next check within the hour"; renderMatches(); renderLog(); return; }

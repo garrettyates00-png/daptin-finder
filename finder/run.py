@@ -11,7 +11,8 @@ from pathlib import Path
 
 from . import config
 from .match import Matcher
-from .notify import notify
+from .mas_watch import check as mas_check
+from .notify import notify, notify_text
 from .sources import adoptapet, petfinder, rescuegroups, rss, sites
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -94,6 +95,13 @@ def main():
         c["stale"] = c.get("last_seen", now) < _days_ago(21)
     cands = sorted(by_key.values(), key=lambda c: (-c["score"], c.get("first_seen", "")))[:120]
 
+    mas = mas_check(log)
+    prev = (results.get("mas_watch") or {}).get("status")
+    mas_changed = bool(prev) and mas["ok"] and mas["status"] != prev
+    if mas["ok"]:
+        mas["since"] = now if (mas_changed or not prev) else (results.get("mas_watch") or {}).get("since", now)
+        mas["checked"] = now
+        results["mas_watch"] = mas
     run = {"at": now, "secs": round(time.time() - started), "scored": scored, "alerts": len(new_hits),
            "sources": source_status, "clip": bool(matcher.clip)}
     results["candidates"] = cands
@@ -110,6 +118,8 @@ def main():
 
     for h in new_hits:
         notify(h)
+    if mas_changed:
+        notify_text("Daptin's MAS page changed", f"Now: {mas['status']}", mas["url"])
     log(f"done: scored {scored} new, {len(new_hits)} alerts, {run['secs']}s")
     return 0
 
