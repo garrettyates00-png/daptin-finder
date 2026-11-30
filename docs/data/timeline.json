@@ -1,0 +1,17 @@
+{
+ "waiting_on": [
+  {"what": "MAS staff asking his boss about forwarding Dariela's info to the rescue", "since": "2026-11-28"},
+  {"what": "Reply from MAS rescue coordinator (MAS.RESCUE@MEMPHISTN.GOV)", "since": "2026-11-30"}
+ ],
+ "events": [
+  {"date": "2026-11-18", "icon": "🏠", "title": "Daptin comes back to MAS", "text": "Returned by her first adopters after a new baby arrived. Kennel Dog E116."},
+  {"date": "", "icon": "💕", "title": "We meet Daptin", "text": "Visited MAS, met her through the kennel bars and took her photos. She was the one."},
+  {"date": "2026-11-25", "icon": "📞", "title": "Called MAS", "text": "Told them we want to adopt her and asked them to put in a word for us."},
+  {"date": "2026-11-25", "icon": "⚠️", "title": "Put on the deadline list", "text": "A Facebook networking page posted her with a 9 AM Monday 11/30 deadline."},
+  {"date": "2026-11-28", "icon": "🚗", "title": "Saturday visit", "text": "Went back when MAS opened and saw her with our own eyes, but were told she was committed to a rescue partner."},
+  {"date": "2026-11-28", "icon": "📞", "title": "Called again", "text": "Asked MAS to forward our info to the rescue. Staff took Dariela's info and said he'd ask his boss."},
+  {"date": "2026-11-29", "icon": "🐾", "title": "Daptin Finder launched", "text": "Scanning rescue sites 3 times a day for her."},
+  {"date": "2026-11-30", "icon": "🛟", "title": "Marked \"Safe with rescue\"", "text": "The networking post was updated after a rescue committed to her. Rescue not named. Her MAS page still said available that afternoon."},
+  {"date": "2026-11-30", "icon": "💌", "title": "Emailed MAS rescue coordinator", "text": "Asked which rescue has her or to forward our info. Offered to adopt right away or foster-to-adopt."}
+ ]
+}
