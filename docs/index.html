@@ -46,6 +46,8 @@ section{margin:38px 0}
 .hero h1 span{color:var(--coral)}
 .hero p.lead{font-size:19px; color:var(--soft); margin:0 0 18px; max-width:520px}
 .status{background:var(--sage-l); color:#3f6b49}
+.status.behind{background:var(--sun-l); color:#8a6400}
+.status.behind .dot{background:#e0a21b; animation:none}
 .status .dot{width:10px; height:10px; border-radius:50%; background:#55a265; box-shadow:0 0 0 0 rgba(85,162,101,.6); animation:pulse 1.8s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(85,162,101,0)}100%{box-shadow:0 0 0 0 rgba(85,162,101,0)}}
 .meta-row{display:flex; flex-wrap:wrap; gap:10px; margin:16px 0 22px}
@@ -174,6 +176,7 @@ footer .paws{font-size:26px; letter-spacing:8px}
       </div>
       <a class="btn coral" href="#matches">See possible matches</a>
       <a class="btn ghost" href="#daptin">Meet Daptin</a>
+      <button class="btn sage" id="shareBtn">Share her search 📣</button>
     </div>
     <div class="polaroids">
       <div class="pol"><img src="img/mas-02-sit-front.jpg" alt="Daptin sitting on turf"><div class="cap">those ears 💕</div></div>
@@ -289,6 +292,12 @@ const store = {
   set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)) }catch(e){} }
 };
 
+$("#shareBtn").onclick = async () => {
+  const data = {title:"Help us find Daptin 🐾", text:"Have you seen this spotted girl? She left Memphis Animal Services (MAS-A-61195) for a rescue and we want to adopt her.", url: location.href.split("#")[0]};
+  try { if (navigator.share) { await navigator.share(data); return; } } catch(e) { return; }
+  try { await navigator.clipboard.writeText(data.text + " " + data.url); $("#shareBtn").textContent = "Link copied! 💕"; } catch(e) { prompt("Copy this link:", data.url); }
+};
+
 // quotes: one per day, plus a button
 let qi = Math.floor(Date.now() / 864e5) % QUOTES.length;
 function showQuote(){ const q=$("#quote"); q.style.opacity=0; setTimeout(()=>{ q.textContent=QUOTES[qi]; q.style.opacity=1 },200) }
@@ -348,6 +357,9 @@ const LINKS = [
   ["🐾","Petfinder: female Catahoula pups", "Near Memphis, newest first", "https://www.petfinder.com/search/dogs-for-adoption/us/tn/memphis/?age%5B0%5D=Baby&age%5B1%5D=Young&breed%5B0%5D=Catahoula%20Leopard%20Dog&gender%5B0%5D=female&sort%5B0%5D=recently_added"],
   ["🏠","Adopt-a-Pet: Memphis rescues", "Every shelter and rescue page nearby", "https://www.adoptapet.com/dog-shelters/tennessee/memphis"],
   ["🔎","Google: \"Daptin\" dog", "Catch any page that mentions her", "https://www.google.com/search?q=%22Daptin%22+dog+rescue"],
+  ["🔔","Adopt-a-Pet alert", "Set a free email alert: female Catahoula, puppy/young, near 38133", "https://www.adoptapet.com/s/adopt-a-dog/tennessee/memphis"],
+  ["🚚","Team Memphis Rescue & Support", "Transports dogs north (PA, NJ, CT, MD, NH)", "https://www.petfinder.com/member/us/tn/bartlett/team-memphis-rescue-support-tn969"],
+  ["🔬","Microchip lookup", "Check which registry chip 941010005769647 is on now", "https://www.petmicrochiplookup.org/"],
   ["📞","Call MAS", "901-636-1416 · ask about MAS-A-61195", "tel:9016361416"],
 ];
 $("#links").innerHTML = LINKS.map(([e,t,s,u])=>`<a class="card lk" href="${u}" target="_blank" rel="noopener"><span class="e">${e}</span><div><b>${esc(t)}</b><span>${esc(s)}</span></div></a>`).join("");
@@ -425,6 +437,9 @@ fetch("data/results.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).the
   if (st.last_run){ $("#lastRun").textContent = ago(st.last_run); }
   const yes = DATA.candidates.some(c => verdicts[c.key]==="yes");
   const hot = DATA.candidates.filter(c => c.score >= 70 && verdicts[c.key]!=="no").length;
+  const behind = st.last_run && (Date.now() - new Date(st.last_run)) > 8 * 3600e3;
+  document.querySelector(".status").classList.toggle("behind", !!behind && !yes);
+  if (behind && !yes){ $("#statusText").textContent = "Scanner is behind, next check within the hour"; renderMatches(); renderLog(); return; }
   $("#statusText").textContent = yes ? "We think we found her! 💖" : hot ? `${hot} strong lead${hot>1?"s":""} to check` : "Searching for Daptin";
   renderMatches(); renderLog();
 }).catch(() => { renderMatches(); renderLog(); });

@@ -12,14 +12,14 @@ from pathlib import Path
 from . import config
 from .match import Matcher
 from .notify import notify
-from .sources import adoptapet, petfinder, rescuegroups, sites
+from .sources import adoptapet, petfinder, rescuegroups, rss, sites
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "docs" / "data"
 STATE = DATA / "state.json"
 RESULTS = DATA / "results.json"
 
-SOURCES = [("Adopt-a-Pet", adoptapet), ("RescueGroups", rescuegroups), ("Petfinder", petfinder), ("Rescue sites", sites)]
+SOURCES = [("Adopt-a-Pet", adoptapet), ("RescueGroups", rescuegroups), ("Petfinder", petfinder), ("Rescue sites", sites), ("Google Alerts", rss)]
 
 
 def _load(p, default):
@@ -65,8 +65,8 @@ def main():
                 if c.key in by_key:
                     by_key[c.key]["last_seen"] = now
                 continue
-            if not c.images:
-                continue
+            if not c.images and not any(t in (c.text + " " + c.name).lower() for t in config.STRONG_TERMS):
+                continue  # text-only items only matter if they name her
             score, det = matcher.score(c, log)
             scored += 1
             fresh += 1

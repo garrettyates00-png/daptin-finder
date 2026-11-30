@@ -59,6 +59,8 @@ RESCUE_SITES = [
     {"name": "HappiDog Animal Rescue", "url": "https://happidogrescue.com/"},
     {"name": "Streetdog Foundation", "url": "https://www.streetdogfoundation.org/"},
     {"name": "Humane Society of Memphis & Shelby County", "url": "https://www.memphishumane.org/"},
+    {"name": "Real Good Dog Rescue", "url": "https://realgooddogrescue.com/"},
+    {"name": "Hearts of Gold Pit Rescue", "url": "https://www.heartsofgoldpitrescue.com/"},
 ]
 SITE_MAX_IMAGES = 120
 
