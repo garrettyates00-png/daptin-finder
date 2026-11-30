@@ -13,7 +13,7 @@ HOME_ZIP = "38133"          # MAS zip; radius searches center here
 RADIUS_MILES = 500          # widen if she may have gone on a transport
 
 # Text signals. Strong hits jump straight to a top score.
-STRONG_TERMS = ["daptin", "61195", "mas-a-61195"]
+STRONG_TERMS = ["daptin", "61195", "mas-a-61195", "masa61195", "214976512"]  # 214976512 = her Shelterluv id
 COAT_TERMS = ["catahoula", "leopard", "merle", "blue merle", "spotted", "speckled", "dapple"]
 FROM_MAS_TERMS = ["memphis animal services", "from mas", "pulled from mas", "mas pull", "memphis shelter"]
 

@@ -361,6 +361,8 @@ const LINKS = [
   ["🚚","Team Memphis Rescue & Support", "Transports dogs north (PA, NJ, CT, MD, NH)", "https://www.petfinder.com/member/us/tn/bartlett/team-memphis-rescue-support-tn969"],
   ["🔬","Microchip lookup", "Check which registry chip 941010005769647 is on now", "https://www.petmicrochiplookup.org/"],
   ["📞","Call MAS", "901-636-1416 · ask about MAS-A-61195", "tel:9016361416"],
+  ["💌","Email MAS rescue coordinator", "MAS.RESCUE@MEMPHISTN.GOV · ask which partner pulled her", "mailto:MAS.RESCUE@MEMPHISTN.GOV?subject=MAS-A-61195%20Daptin%20C's%20-%20which%20rescue%20pulled%20her%3F"],
+  ["📘","#MASA61195 on Facebook", "Networker posts and comments about her", "https://www.facebook.com/hashtag/masa61195"],
 ];
 $("#links").innerHTML = LINKS.map(([e,t,s,u])=>`<a class="card lk" href="${u}" target="_blank" rel="noopener"><span class="e">${e}</span><div><b>${esc(t)}</b><span>${esc(s)}</span></div></a>`).join("");
 
