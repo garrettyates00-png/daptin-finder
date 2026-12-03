@@ -20,11 +20,75 @@
    "clip": 0.856,
    "phash": "ff3d419686299866",
    "first_seen": "2026-11-29T19:29:06+00:00",
-   "last_seen": "2026-12-03T22:33:44+00:00",
+   "last_seen": "2026-12-03T22:35:59+00:00",
+   "stale": false
+  },
+  {
+   "key": "site:59422c2536ca4fb5",
+   "source": "Rescue site",
+   "name": "462623716_953772343451864_1911900191573441433_n 2",
+   "url": "https://tailsofhopedogrescue.com/",
+   "org": "Tails of Hope Dog Rescue",
+   "location": "",
+   "sex": "",
+   "age": "",
+   "breed": "",
+   "image": "https://tailsofhopedogrescue.com/wp-content/uploads/2025/01/462623716_953772343451864_1911900191573441433_n-2-1403x1536.jpg",
+   "images": [
+    "https://tailsofhopedogrescue.com/wp-content/uploads/2025/01/462623716_953772343451864_1911900191573441433_n-2-1403x1536.jpg"
+   ],
+   "score": 31.1,
+   "reasons": [],
+   "hash_bits": 19,
+   "clip": 0.852,
+   "phash": "a669cbc68a9a9a96",
+   "first_seen": "2026-12-03T22:35:59+00:00",
+   "last_seen": "2026-12-03T22:35:59+00:00",
    "stale": false
   }
  ],
  "runs": [
+  {
+   "at": "2026-12-03T22:35:59+00:00",
+   "secs": 25,
+   "scored": 18,
+   "alerts": 0,
+   "sources": [
+    {
+     "source": "Adopt-a-Pet",
+     "ok": null,
+     "found": 0,
+     "note": "not configured"
+    },
+    {
+     "source": "RescueGroups",
+     "ok": null,
+     "found": 0,
+     "note": "not configured"
+    },
+    {
+     "source": "Petfinder",
+     "ok": null,
+     "found": 0,
+     "note": "not configured"
+    },
+    {
+     "source": "Rescue sites",
+     "ok": true,
+     "found": 120,
+     "new": 18,
+     "secs": 19,
+     "note": ""
+    },
+    {
+     "source": "Google Alerts",
+     "ok": null,
+     "found": 0,
+     "note": "not configured"
+    }
+   ],
+   "clip": true
+  },
   {
    "at": "2026-12-03T22:33:44+00:00",
    "secs": 17,
@@ -415,10 +479,10 @@
   }
  ],
  "stats": {
-  "total_runs": 10,
-  "dogs_checked": 114,
+  "total_runs": 11,
+  "dogs_checked": 132,
   "started": "2026-11-29T19:00:00+00:00",
-  "last_run": "2026-12-03T22:33:44+00:00"
+  "last_run": "2026-12-03T22:35:59+00:00"
  },
  "dog": {
   "name": "Daptin C's",
@@ -433,6 +497,6 @@
   "status": "Daptin C's is available for adoption at Memphis Animal Services",
   "url": "https://new.shelterluv.com/embed/animal/214976512",
   "since": "2026-11-30T20:56:22+00:00",
-  "checked": "2026-12-03T22:33:44+00:00"
+  "checked": "2026-12-03T22:35:59+00:00"
  }
 }
