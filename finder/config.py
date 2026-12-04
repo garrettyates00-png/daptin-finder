@@ -62,6 +62,7 @@ RESCUE_SITES = [
     {"name": "Real Good Dog Rescue", "url": "https://realgooddogrescue.com/"},
     {"name": "Hearts of Gold Pit Rescue", "url": "https://www.heartsofgoldpitrescue.com/"},
     {"name": "Tails of Hope Dog Rescue", "url": "https://tailsofhopedogrescue.com/"},
+    {"name": "High Forest Humane Society (GetBuddy)", "url": "https://www.getbuddy.com/rescues-and-shelters/681f08624213a868eb0ab191"},
     {"name": "Rescue Me! Tennessee Catahoulas", "url": "https://catahoula.rescueme.org/tennessee"},
 ]
 SITE_MAX_IMAGES = 120
