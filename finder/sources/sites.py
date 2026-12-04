@@ -28,6 +28,7 @@ def _best_src(tag, base):
 
 def _scan_page(url, org):
     html = get(url).text
+    _scan_page.last_text = strip_tags(html)
     cands = {}
     # images inside links -> one candidate per link
     for href, inner in HREF.findall(html):
@@ -58,18 +59,30 @@ def _scan_page(url, org):
     return cands, follow[:4]
 
 
+def _name_hits(text, url):
+    low = text.lower()
+    for t in config.STRONG_TERMS:
+        i = low.find(t)
+        if i >= 0:
+            return [(url, text[max(0, i - 80): i + 160])]
+    return []
+
+
 def fetch(state, log):
-    out, total, failed = [], 0, []
+    out, failed = [], []
     for site in config.RESCUE_SITES:
+        total = 0
         try:
             pages = [site["url"]]
             cands, follow = _scan_page(site["url"], site["name"])
+            hits = _name_hits(_scan_page.last_text, site["url"])
             for f in follow:
                 if f in pages:
                     continue
                 pages.append(f)
                 try:
                     more, _ = _scan_page(f, site["name"])
+                    hits += _name_hits(_scan_page.last_text, f)
                     for k, v in more.items():
                         cands.setdefault(k, v)
                 except Exception as e:  # noqa: BLE001
@@ -78,6 +91,11 @@ def fetch(state, log):
             log(f"site {site['name']} failed: {e}")
             failed.append(site["name"])
             continue
+        for h_url, snippet in hits:
+            key = "sitetext:" + hashlib.sha1(h_url.encode()).hexdigest()[:16]
+            out.append(Candidate(key=key, source="Rescue site", name="Her name/ID on " + site["name"], url=h_url,
+                                 images=[], org=site["name"], text=snippet))
+            log(f"  NAME HIT on {site['name']}: {snippet[:120]}")
         n, used = 0, set()
         for link, c in cands.items():
             c["imgs"] = [u for u in c["imgs"] if u.split("?")[0] not in used]

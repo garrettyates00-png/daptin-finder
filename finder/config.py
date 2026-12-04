@@ -65,7 +65,7 @@ RESCUE_SITES = [
     {"name": "High Forest Humane Society (GetBuddy)", "url": "https://www.getbuddy.com/rescues-and-shelters/681f08624213a868eb0ab191"},
     {"name": "Rescue Me! Tennessee Catahoulas", "url": "https://catahoula.rescueme.org/tennessee"},
 ]
-SITE_MAX_IMAGES = 120
+SITE_MAX_IMAGES = 60   # per site, so one big site can't starve the rest
 
 HTTP_TIMEOUT = 25
 USER_AGENT = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
