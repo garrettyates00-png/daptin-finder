@@ -20,7 +20,7 @@
    "clip": null,
    "phash": null,
    "first_seen": "2026-12-04T17:15:04+00:00",
-   "last_seen": "2026-12-10T06:50:26+00:00",
+   "last_seen": "2026-12-11T00:05:24+00:00",
    "stale": false
   },
   {
@@ -46,7 +46,7 @@
    "clip": 0.967,
    "phash": "e5f99e0ad2911a71",
    "first_seen": "2026-12-04T17:15:04+00:00",
-   "last_seen": "2026-12-10T06:50:26+00:00",
+   "last_seen": "2026-12-11T00:05:24+00:00",
    "stale": false
   },
   {
@@ -92,7 +92,7 @@
    "clip": 0.856,
    "phash": "ff3d419686299866",
    "first_seen": "2026-11-29T19:29:06+00:00",
-   "last_seen": "2026-12-10T06:50:26+00:00",
+   "last_seen": "2026-12-11T00:05:24+00:00",
    "stale": false
   },
   {
@@ -138,7 +138,7 @@
    "clip": 0.852,
    "phash": "a669cbc68a9a9a96",
    "first_seen": "2026-12-03T22:35:59+00:00",
-   "last_seen": "2026-12-10T06:50:26+00:00",
+   "last_seen": "2026-12-11T00:05:24+00:00",
    "stale": false
   },
   {
@@ -162,6 +162,29 @@
    "phash": "e6b0d98cd293c38e",
    "first_seen": "2026-12-04T17:15:04+00:00",
    "last_seen": "2026-12-08T04:21:24+00:00",
+   "stale": false
+  },
+  {
+   "key": "site:38d0bdbc6d6c0766",
+   "source": "Rescue site",
+   "name": "Tennie F, 3-7 y. Female, 3-7 years Mixed Breed Hohenwald, TN",
+   "url": "https://www.getbuddy.com/pet/6b1a5f52c745fc3b00df0e01",
+   "org": "High Forest Humane Society (GetBuddy)",
+   "location": "",
+   "sex": "",
+   "age": "",
+   "breed": "",
+   "image": "https://media.getbuddy.pet/resized-photos/d3bbbb26-5630-4413-8357-17d38329c945/800/972049cb-6e00-4089-98e8-d988e9c5b6f7.webp",
+   "images": [
+    "https://media.getbuddy.pet/resized-photos/d3bbbb26-5630-4413-8357-17d38329c945/800/972049cb-6e00-4089-98e8-d988e9c5b6f7.webp"
+   ],
+   "score": 23.1,
+   "reasons": [],
+   "hash_bits": 21,
+   "clip": 0.835,
+   "phash": "dc57e86aa598a346",
+   "first_seen": "2026-12-11T00:05:24+00:00",
+   "last_seen": "2026-12-11T00:05:24+00:00",
    "stale": false
   },
   {
@@ -212,6 +235,47 @@
   }
  ],
  "runs": [
+  {
+   "at": "2026-12-11T00:05:24+00:00",
+   "secs": 30,
+   "scored": 12,
+   "alerts": 0,
+   "sources": [
+    {
+     "source": "Adopt-a-Pet",
+     "ok": null,
+     "found": 0,
+     "note": "not configured"
+    },
+    {
+     "source": "RescueGroups",
+     "ok": null,
+     "found": 0,
+     "note": "not configured"
+    },
+    {
+     "source": "Petfinder",
+     "ok": null,
+     "found": 0,
+     "note": "not configured"
+    },
+    {
+     "source": "Rescue sites",
+     "ok": true,
+     "found": 187,
+     "new": 12,
+     "secs": 23,
+     "note": ""
+    },
+    {
+     "source": "Google Alerts",
+     "ok": null,
+     "found": 0,
+     "note": "not configured"
+    }
+   ],
+   "clip": true
+  },
   {
    "at": "2026-12-10T06:50:26+00:00",
    "secs": 28,
@@ -1381,10 +1445,10 @@
   }
  ],
  "stats": {
-  "total_runs": 29,
-  "dogs_checked": 250,
+  "total_runs": 30,
+  "dogs_checked": 262,
   "started": "2026-11-29T19:00:00+00:00",
-  "last_run": "2026-12-10T06:50:26+00:00"
+  "last_run": "2026-12-11T00:05:24+00:00"
  },
  "dog": {
   "name": "Daptin C's",
@@ -1399,6 +1463,6 @@
   "status": "Daptin C's is available for adoption at Memphis Animal Services",
   "url": "https://new.shelterluv.com/embed/animal/214976512",
   "since": "2026-11-30T20:56:22+00:00",
-  "checked": "2026-12-10T06:50:26+00:00"
+  "checked": "2026-12-11T00:05:24+00:00"
  }
 }
